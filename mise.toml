@@ -1,5 +1,5 @@
 [tools]
-hk = "2.13.0"
+hk = "2.14.0"
 jactionlint = "2.6.0"
 node = "26.13.1"
 pkl = "0.33.0"
