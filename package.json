@@ -28,7 +28,7 @@
     "preview": "astro preview"
   },
   "license": "MIT",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.23.0",
   "contributors": [
     {
       "name": "Alexander Niebuhr",
