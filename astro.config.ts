@@ -2,7 +2,7 @@ import cloudflare from '@astrojs/cloudflare';
 import mdx from '@astrojs/mdx';
 
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, fontProviders, svgoOptimizer } from 'astro/config';
 
 export default defineConfig({
 	build: {
@@ -36,6 +36,7 @@ export default defineConfig({
 	},
 	experimental: {
 		clientPrerender: true,
+		svgOptimizer: svgoOptimizer(),
 	},
 	session: false,
 	markdown: {
