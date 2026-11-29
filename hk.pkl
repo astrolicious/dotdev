@@ -5,6 +5,7 @@ local linters = new Mapping<String, Step> {
     ["biome"] = (Builtins.biome) { glob = List("**/*") }
     ["jactionlint"] = Builtins.jactionlint
     ["pkl"] = Builtins.pkl
+    ["hk_validate"] = Builtins.hk_validate
     ["typos"] = Builtins.typos
     ["check_merge_conflict"] = Builtins.check_merge_conflict
     ["check_added_large_files"] = Builtins.check_added_large_files
