@@ -67,7 +67,9 @@
           "level": "error",
           "fix": "safe"
         },
-        "noTailwindLegacyUtilities": "error"
+        "noTailwindLegacyUtilities": "error",
+        "noTailwindConflictingClasses": "error",
+        "noAstroComponentDefaultExport": "error"
       }
     }
   },
