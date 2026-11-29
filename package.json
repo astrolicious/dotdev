@@ -16,7 +16,7 @@
     "@astrojs/ts-content-mapper": "0.2.0",
     "@biomejs/biome": "2.6.8",
     "@cloudflare/vite-plugin": "2.0.0-rc.6",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "cf": "1.0.0-rc.6",
     "typescript": "7.1.0-beta"
   },
