@@ -12,7 +12,7 @@ const blogCollection = defineCollection({
 		authors: z.array(
 			z.object({
 				name: z.string(),
-				url: z.string().url(),
+				url: z.url(),
 			})
 		),
 	}),
