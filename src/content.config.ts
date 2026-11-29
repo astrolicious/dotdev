@@ -8,7 +8,7 @@ const blogCollection = defineCollection({
 		title: z.string(),
 		description: z.string(),
 		draft: z.boolean(),
-		publishDate: z.union([z.number(), z.string(), z.date()]).pipe(z.coerce.date()),
+		publishDate: z.coerce.date(),
 		authors: z.array(
 			z.object({
 				name: z.string(),
