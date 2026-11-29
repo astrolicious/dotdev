@@ -2,8 +2,11 @@
 import { getCollection } from 'astro:content';
 import ArticleCard from '../components/ArticleCard.astro';
 import Logo from '../components/layout/Logo.astro';
+import BookIcon from '../icons/book.svg';
+import ChatIcon from '../icons/chat.svg';
 import DiscordIcon from '../icons/discord.svg';
 import GitHubIcon from '../icons/github.svg';
+import SparklesIcon from '../icons/sparkles.svg';
 import XIcon from '../icons/x.svg';
 import Layout from '../layouts/Layout.astro';
 
@@ -41,21 +44,21 @@ const pillars = [
 		title: 'Community articles',
 		description:
 			'Announcements, deep dives, and honest reflections written by Astro maintainers and community contributors.',
-		icon: 'book',
+		icon: BookIcon,
 	},
 	{
 		title: 'Open discussions',
 		description:
 			'A welcoming space on Discord to exchange feedback, brainstorm content, and connect with fellow builders.',
-		icon: 'chat',
+		icon: ChatIcon,
 	},
 	{
 		title: 'Ecosystem first',
 		description:
 			'Supporting integration authors, content creators, and initiatives that help the entire Astro ecosystem thrive.',
-		icon: 'sparkles',
+		icon: SparklesIcon,
 	},
-] as const;
+];
 ---
 
 <Layout
@@ -181,54 +184,10 @@ const pillars = [
 				</p>
 			</div>
 			<div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-				{pillars.map(({ title, description, icon }) => (
+				{pillars.map(({ title, description, icon: Icon }) => (
 					<div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs">
 						<div class="inline-flex size-11 items-center justify-center rounded-xl bg-primary-100 text-primary-800">
-							{icon === 'book' && (
-								<svg
-									aria-hidden="true"
-									class="size-5"
-									xmlns="http://www.w3.org/2000/svg"
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								>
-									<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path>
-								</svg>
-							)}
-							{icon === 'chat' && (
-								<svg
-									aria-hidden="true"
-									class="size-5"
-									xmlns="http://www.w3.org/2000/svg"
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								>
-									<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
-								</svg>
-							)}
-							{icon === 'sparkles' && (
-								<svg
-									aria-hidden="true"
-									class="size-5"
-									xmlns="http://www.w3.org/2000/svg"
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								>
-									<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
-								</svg>
-							)}
+							<Icon class="size-5" />
 						</div>
 						<h3 class="mt-4 font-heading text-2xl font-extrabold text-primary-950 uppercase">
 							{title}
