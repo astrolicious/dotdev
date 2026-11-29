@@ -2,7 +2,7 @@ amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.
 import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
 
 local linters = new Mapping<String, Step> {
-    ["biome"] = Builtins.biome
+    ["biome"] = (Builtins.biome) { glob = List("**/*") }
     ["jactionlint"] = Builtins.jactionlint
     ["pkl"] = Builtins.pkl
     ["typos"] = Builtins.typos
