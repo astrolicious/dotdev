@@ -5,7 +5,9 @@ import CreativeCommons from '../../components/CreativeCommons.astro';
 import Layout from '../../layouts/Layout.astro';
 
 export const getStaticPaths = (async () => {
-	const articles = await getCollection('blog');
+	const articles = await getCollection('blog', ({ data }) => {
+		return import.meta.env.PROD ? data.draft !== true : true;
+	});
 	return articles.map((article) => ({
 		params: {
 			slug: article.id,
