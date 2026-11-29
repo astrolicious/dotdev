@@ -37,7 +37,6 @@ export default defineConfig({
 			{ hostname: 'preview.astrolicious.dev', production: false, previews: true },
 		],
 		env: {
-			IMAGES: bindings.images({}),
 			ASSETS: bindings.assets(),
 		},
 	},

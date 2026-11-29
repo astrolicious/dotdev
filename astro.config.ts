@@ -47,7 +47,7 @@ export default defineConfig({
 	// setting `server` as a workaround for https://github.com/withastro/astro/issues/15296
 	output: 'static',
 	adapter: cloudflare({
-		imageService: { build: 'compile', runtime: 'cloudflare-binding' },
+		imageService: 'passthrough',
 	}),
 	vite: {
 		plugins: [tailwindcss()],
