@@ -1,4 +1,2 @@
-Sitemap: https://astrolicious.dev/sitemap-index.xml
-
 User-agent: *
 Allow: /
