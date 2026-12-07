@@ -1,10 +1,13 @@
-amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
 
 local linters = new Mapping<String, Step> {
     ["biome"] = (Builtins.biome) { glob = List("**/*") }
-    ["jactionlint"] = Builtins.jactionlint
-    ["pkl"] = Builtins.pkl
+    ["jactionlint"] = (Builtins.jactionlint) {
+        check { command { argv = List("jactionlint", "--shellcheck=", "--format", "gcc", "{{files}}") } }
+        fix { command { argv = List("jactionlint", "--shellcheck=", "--fix", "{{files}}") } }
+    }
+    ["pkl"] = (Builtins.pkl) { check = "pkl eval --external-module-reader 'hk=hk read' hk.pkl >/dev/null" }
     ["hk_validate"] = Builtins.hk_validate
     ["typos"] = Builtins.typos
     ["check_merge_conflict"] = Builtins.check_merge_conflict
