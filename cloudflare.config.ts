@@ -4,13 +4,8 @@ export default defineConfig({
 	accountId: '69e5e09fd9c27bf9e7540c12be67ab9d',
 	worker: {
 		name: 'website',
-		compatibilityDate: '2026-11-18',
-		compatibilityFlags: [
-			'global_fetch_strictly_public',
-			'nodejs_compat',
-			'remove_nodejs_compat_eol',
-			'temporal',
-		],
+		compatibilityDate: '2026-12-01',
+		compatibilityFlags: ['global_fetch_strictly_public'],
 		entrypoint: '@astrojs/cloudflare/entrypoints/server',
 		limits: {
 			cpuMs: 60000,
