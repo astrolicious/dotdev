@@ -5,6 +5,11 @@ local linters = new Mapping<String, Step> {
     ["biome"] = (Builtins.biome) { glob = List("**/*") }
     ["jactionlint"] = (Builtins.jactionlint) {
         check { command { argv = List("jactionlint", "--shellcheck=", "--format", "gcc", "{{files}}") } }
+        check_diff {
+            command {
+                argv = List("hk", "util", "sarif-diff", "--", "jactionlint", "--shellcheck=", "--format", "sarif", "{{files}}")
+            }
+        }
         fix { command { argv = List("jactionlint", "--shellcheck=", "--fix", "{{files}}") } }
     }
     ["pkl"] = (Builtins.pkl) { check = "pkl eval --external-module-reader 'hk=hk read' hk.pkl >/dev/null" }
