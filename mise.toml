@@ -1,11 +1,11 @@
-min_version = "2026.12.3"
+min_version = "2026.12.6"
 
 [tools]
-hk = "2.15.0"
+hk = "2.16.0"
 jactionlint = "2.7.1"
-node = "26.14.0"
+node = "26.15.0"
 pkl = "0.33.1"
-pnpm = "12.26.0"
+pnpm = "12.28.0"
 typos = "1.53.0"
 
 [env]
