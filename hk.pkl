@@ -12,7 +12,7 @@ local linters = new Mapping<String, Step> {
         }
         fix { command { argv = List("jactionlint", "--shellcheck=", "--fix", "{{files}}") } }
     }
-    ["pkl"] = (Builtins.pkl) { check = "pkl eval --external-module-reader 'hk=hk read' hk.pkl >/dev/null" }
+    ["pkl"] = Builtins.pkl
     ["hk_validate"] = Builtins.hk_validate
     ["typos"] = Builtins.typos
     ["check_merge_conflict"] = Builtins.check_merge_conflict

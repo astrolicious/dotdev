@@ -4,7 +4,7 @@ export default defineConfig({
 	accountId: '69e5e09fd9c27bf9e7540c12be67ab9d',
 	worker: {
 		name: 'website',
-		compatibilityDate: '2026-12-01',
+		compatibilityDate: '2026-12-07',
 		compatibilityFlags: ['global_fetch_strictly_public'],
 		entrypoint: '@astrojs/cloudflare/entrypoints/server',
 		limits: {
