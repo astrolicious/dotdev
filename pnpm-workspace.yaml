@@ -7,3 +7,5 @@ engineStrict: true
 minimumReleaseAge: 1440
 saveExact: true
 shellEmulator: true
+overrides:
+  postcss-selector-parser@6.0.10: 6.1.5
