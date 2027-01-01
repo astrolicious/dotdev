@@ -1,17 +1,15 @@
 amends "hk:/Config.pkl"
 import "hk:/Builtins.pkl"
 
-local linters = new Mapping<String, Step> {
+local tsc = new Step {
+    glob = List("**/*.ts", "**/*.astro", "**/*.mdx", "tsconfig.json", "src/content.config.ts")
+    check = "astro sync && tsc --noEmit --runExternalCode"
+}
+
+// Shared by the check, fix and pre-commit hooks.
+steps {
     ["biome"] = (Builtins.biome) { glob = List("**/*") }
-    ["jactionlint"] = (Builtins.jactionlint) {
-        check { command { argv = List("jactionlint", "--shellcheck=", "--format", "gcc", "{{files}}") } }
-        check_diff {
-            command {
-                argv = List("hk", "util", "sarif-diff", "--", "jactionlint", "--shellcheck=", "--format", "sarif", "{{files}}")
-            }
-        }
-        fix { command { argv = List("jactionlint", "--shellcheck=", "--fix", "{{files}}") } }
-    }
+    ["arbitre"] = Builtins.arbitre
     ["pkl"] = Builtins.pkl
     ["hk_validate"] = Builtins.hk_validate
     ["typos"] = Builtins.typos
@@ -21,30 +19,7 @@ local linters = new Mapping<String, Step> {
     ["trailing_whitespace"] = Builtins.trailing_whitespace
 }
 
-local typecheck = new Mapping<String, Step> {
-    ["tsc"] = new Step {
-        glob = List("**/*.ts", "**/*.astro", "**/*.mdx", "tsconfig.json", "src/content.config.ts")
-        check = "astro sync && tsc --noEmit --runExternalCode"
-    }
-}
-
 hooks {
-    ["pre-commit"] {
-        fix = true
-        stash = "git"
-        steps = linters
-    }
-    ["pre-push"] {
-        steps = typecheck
-    }
-    ["check"] {
-        steps = new Mapping<String, Step> {
-            ...linters
-            ...typecheck
-        }
-    }
-    ["fix"] {
-        fix = true
-        steps = linters
-    }
+    ["pre-push"] { steps { ["tsc"] = tsc } }
+    ["check"] { steps { ["tsc"] = tsc } }
 }

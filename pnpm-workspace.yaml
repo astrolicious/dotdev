@@ -1,6 +1,5 @@
 allowBuilds:
   '@biomejs/biome': true
-  esbuild: true
   sharp: true
   workerd: true
 engineStrict: true
@@ -8,4 +7,7 @@ minimumReleaseAge: 1440
 saveExact: true
 shellEmulator: true
 overrides:
-  postcss-selector-parser@6.0.10: 6.1.5
+  css-select@6.0.0: 7.0.0
+  css-what@7.0.0: 8.1.0
+  postcss-selector-parser@6.0.10: 6.1.6
+  ws@8.23.1: 8.23.4

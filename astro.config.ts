@@ -5,14 +5,6 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders, svgoOptimizer } from 'astro/config';
 
 export default defineConfig({
-	build: {
-		inlineStylesheets: 'auto',
-	},
-	scopedStyleStrategy: 'attribute',
-	base: '/',
-	devToolbar: {
-		enabled: true,
-	},
 	site: 'https://astrolicious.dev/',
 	fonts: [
 		{
@@ -30,10 +22,7 @@ export default defineConfig({
 			subsets: ['latin', 'latin-ext'],
 		},
 	],
-	prefetch: {
-		prefetchAll: false,
-		defaultStrategy: 'hover',
-	},
+	prefetch: true,
 	experimental: {
 		clientPrerender: true,
 		svgOptimizer: svgoOptimizer(),
@@ -45,7 +34,6 @@ export default defineConfig({
 		},
 	},
 	integrations: [mdx()],
-	output: 'static',
 	adapter: cloudflare({
 		imageService: 'passthrough',
 	}),
